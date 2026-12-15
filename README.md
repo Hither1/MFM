@@ -26,8 +26,6 @@ This repository provides MFM and the memory-free baseline (`direct`) on two benc
 
 Results with GPT-6-Astra (mean of 3 seeds):
 
-<!-- TODO(authors): keep this table equal to the final paper. -->
-
 | Benchmark | Metric | Direct | MFM |
 | --- | --- | ---: | ---: |
 | Mine Diamond from Scratch | milestones (of 10) | 6.3 | 10.0 |
@@ -77,8 +75,9 @@ four parts:
    examine the note against its frames later.
 4. **Act.** The model writes its next plan to `actions.json`. A plan entry is a raw
    action that the harness holds for some steps, or one of the procedures of the model.
-   The harness gives no built-in procedure: the model makes each skill (a walk, a dig,
-   a craft) from raw actions. The harness runs the plan and writes one episode for each
+   In the default `mfm` arm the harness gives no built-in procedure: the model makes each
+   skill (a walk, a dig, a craft) from raw actions. The `mfm-atoms` arm gives the 28
+   atoms (see [Run](#minecraft)). The harness runs the plan and writes one episode for each
    entry. It stops the plan early after an important event, for example a milestone, a
    death or damage. A reflex of the model can also stop the plan.
 
@@ -323,7 +322,7 @@ bash scripts/run-arm.sh --arm mfm_diamond --memory mfm \
 - `--memory`: `mfm` (the default arm), `mfm-atoms` or `direct`. `mfm` has no built-in
   procedure: the model makes each skill from raw actions. `mfm-atoms` is MFM with the 28
   atoms of the `direct` arm and with example procedures and reflexes. The runs of the
-  paper used this setting.
+  paper used this setting. The default `mfm` arm omits the atoms.
 - `--task`: `mine_diamond_from_scratch` (12,000 steps), `ender_dragon` (36,000 steps) or
   `nether_portal` (6,000 steps). These are the step budgets of the paper. `--steps N`
   sets a different budget.
