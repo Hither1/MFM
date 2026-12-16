@@ -4,6 +4,15 @@
 [![Project Page](https://img.shields.io/badge/Project-Page-327a62.svg)](https://hither1.github.io/MFM-project/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+<p align="center">
+  <img src="docs/media/memory_explorer.gif" width="600"
+       alt="The memory explorer replaying an MFM Ender Dragon life: the memory filesystem and the map on the left, the game frame and the current episode's record on the right.">
+  <br>
+  <sub>An MFM Ender Dragon life (GPT-6-Astra) in the
+  <a href="https://hither1.github.io/MFM-project/#explorer">memory explorer</a>: memory and
+  map on the left, the frame and its recorded episode on the right (2.5x speed).</sub>
+</p>
+
 ## Overview
 
 Long-horizon agents need to retain experience over tens of thousands of steps and recall
@@ -39,7 +48,46 @@ The code of the other baselines in the paper (PRO-LONG, VISTA) is not in this re
 are the task setups of Section 5: the three short tasks with carried skills, and the ore
 tasks in which fresh agents start from part of an earlier agent's memory of a world.
 
+<details>
+<summary>The milestones of the two long Minecraft tasks</summary>
+<p align="center">
+  <img src="docs/media/task_milestones.png" width="700"
+       alt="The two long-horizon tasks: ten milestones shared by both, from log to diamond, and fourteen further milestones added by the Ender Dragon task, ending with the dragon.">
+</p>
+</details>
+
+<p align="center">
+  <img src="docs/media/dragon_mfm_callouts.png" width="900"
+       alt="Milestone staircase of an MFM life on the Ender Dragon task with GPT-6-Astra, reaching 16 of 24 milestones within 36,000 steps. Five callouts pair a recorded frame with the later moment an agent retrieved it.">
+  <br>
+  <sub>Ender Dragon, GPT-6-Astra: 16/24 milestones in 36,000 steps. Each callout pairs a
+  recorded frame with the moment the agent retrieved it.</sub>
+</p>
+
+The agent writes its own procedures, and later lives call them (Claude Opus):
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/media/skill_tunnel.gif" alt="Diamond task: the procedure tunnel(n=7) advancing a one-block tunnel underground."></td>
+    <td width="33%"><img src="docs/media/skill_blaze_fight.gif" alt="Ender Dragon task: the procedure blaze_fight in a Nether fortress, on the call that got the first blaze kill."></td>
+    <td width="33%"><img src="docs/media/skill_end_crystals.gif" alt="A staged End probe: three bow shots from the east post destroy three end crystals."></td>
+  </tr>
+  <tr>
+    <td><sub><b><code>tunnel(n=7)</code></b> (Diamond): written by life 2 from the dig
+    rate life 1 left in its notes.</sub></td>
+    <td><sub><b><code>blaze_fight</code></b> (staged Nether fortress): its first blaze
+    kill.</sub></td>
+    <td><sub><b>End crystals</b> (staged End probe): life 3 replays the aims life 2 wrote
+    into its guide.</sub></td>
+  </tr>
+</table>
+
 ## How MFM works
+
+<p align="center">
+  <img src="docs/media/fig2_memory_filesystem.png" width="900"
+       alt="Figure 2 of the paper. The environment records every step into the memory filesystem: episodic memory with one directory per episode and an index of cues, and spatial memory with a grid; the agent writes semantic, procedural and working memory beside it, retrieves by query and consolidates.">
+</p>
 
 ### The workspace
 
