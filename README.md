@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/iclr_logo_dark.svg">
+    <img src="docs/media/iclr_logo.svg" alt="ICLR 2027" width="220">
+  </picture>
+</p>
+
 # MFM: Multimodal Filesystem Memory for Long-Horizon Embodied Agents (ICLR 2027)
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://iclr.cc/Conferences/2027)
